@@ -9,3 +9,5 @@ target/
 dist/
 *.log
 .DS_Store
+.idea/
+*.iml
