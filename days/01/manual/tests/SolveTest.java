@@ -20,14 +20,13 @@ class SolveTest {
     @Test
     void parsesPartArgument() {
         assertEquals(1, Solve.parsePart(new String[] {"--part", "1"}));
+        assertEquals(2, Solve.parsePart(new String[] {"--part", "2"}));
     }
 
     @Test
     void rejectsInvalidArguments() {
         assertThrows(IllegalArgumentException.class, () -> Solve.parsePart(new String[] {}));
         assertThrows(IllegalArgumentException.class, () -> Solve.parsePart(new String[] {"--part", "3"}));
-        // part 2 is not implemented yet
-        assertThrows(IllegalArgumentException.class, () -> Solve.parsePart(new String[] {"--part", "2"}));
     }
 
 
@@ -49,4 +48,9 @@ class SolveTest {
         assertEquals("24", Solve.part1(resourceAsString("testdata-tie.txt")));
     }
 
+    @Test
+    void testPart2() throws IOException {
+        // least common is 3, 60, 81 in test data: 3 * 60 * 81 = 14580
+        assertEquals("14580", Solve.part2(resourceAsString("testdata.txt")));
+    }
 }
