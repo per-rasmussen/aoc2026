@@ -1,5 +1,4 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -34,5 +33,16 @@ class SolveTest {
     void testPart1OnOwnTestData() throws IOException {
         // gryvvbo followed by a line break, like the real input: 3 + 3 + 2 + 3 + 6 + 5 + 3 = 25
         assertEquals("25", Solve.part1(resourceAsString("testdata.txt")));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "rybryb, 32",
+            "vrvbvg, 33",
+            "groovyyoyo, 55",
+            "roygbvroygbvroygbv, 103"
+    })
+    void testPart2OnPuzzleExamples(String program, String expectedDistance) {
+        assertEquals(expectedDistance, Solve.part2(program));
     }
 }
