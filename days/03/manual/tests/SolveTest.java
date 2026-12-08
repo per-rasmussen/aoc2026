@@ -101,4 +101,79 @@ class SolveTest {
         assertEquals(expectedSquares, Solve.part1(map));
     }
 
+    static Stream<Arguments> puzzleExamplesWithRotatedSquares() {
+        return Stream.of(
+                Arguments.of("1", """
+                        #...#
+                        .....
+                        .....
+                        .....
+                        #...#
+                        """),
+                Arguments.of("1", """
+                        .#...
+                        ....#
+                        .....
+                        #....
+                        ...#.
+                        """),
+                Arguments.of("1", """
+                        ..#..
+                        .....
+                        #...#
+                        .....
+                        ..#..
+                        """),
+                Arguments.of("1", """
+                        ....#..
+                        .......
+                        #......
+                        .......
+                        ......#
+                        .......
+                        ..#....
+                        """),
+                Arguments.of("6", """
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        """),
+                Arguments.of("6", """
+                        ..#....
+                        ....#..
+                        .#....#
+                        ...#...
+                        #....#.
+                        ..#....
+                        ....#..
+                        """),
+                Arguments.of("5", """
+                        #.###
+                        .##.#
+                        ##.##
+                        .#.#.
+                        .##.#
+                        """),
+                Arguments.of("196", """
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        """)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("puzzleExamplesWithRotatedSquares")
+    void testPart2OnPuzzleExamples(String expectedSquares, String map) {
+        assertEquals(expectedSquares, Solve.part2(map));
+    }
+
 }
