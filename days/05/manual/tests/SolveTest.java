@@ -55,4 +55,16 @@ class SolveTest {
                         119L, 121L, 143L, 729L, 819L, 891L, 999L),
                 Solve.reachableValues(buttons, 3));
     }
+
+    @Test
+    void testPart2OnPuzzleExample() {
+        assertEquals("35332647", Solve.part2("[9] [*9] [/2] [1->9] [oct] [bksp]\n"));
+    }
+
+    @Test
+    void testPressDoesNothingWhenTheResultHasMoreThanFourDigits() {
+        LongUnaryOperator timesTwo = Solve.parseButtons("[*2]").getFirst();
+        assertEquals(8192, Solve.press(timesTwo, 4096));
+        assertEquals(8192, Solve.press(timesTwo, 8192));
+    }
 }
