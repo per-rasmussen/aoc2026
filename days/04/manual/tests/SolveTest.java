@@ -43,4 +43,25 @@ class SolveTest {
                 """;
         assertEquals("16", Solve.part1(barcodes));
     }
+
+    @Test
+    void testPart2OnPuzzleExample() {
+        String document = """
+                rro??
+                ?g
+                ?g???
+                ??r?????
+                ??g?
+                ??
+                yy?v?o
+                ???v
+                b?g??
+                ?y??v?or
+                ????r?o
+                ??
+                ?????
+                ?r??v?r
+                """;
+        assertEquals("16", Solve.part2(document));
+    }
 }
